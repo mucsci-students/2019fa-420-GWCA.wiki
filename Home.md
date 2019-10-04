@@ -1,0 +1,19 @@
+# GWCA's UML Editor
+
+***
+
+## FLOW
+
+***
+1. Angular has a certain way it composes its components, where it is like a tree structure, where anything in a parent component is accessible by the child components.
+2. The "top" of the tree is always the app.module. In our application, the app.module just holds are router outlet, which just helps traverse between the main components.
+3. There are currently two routes: the class-area component and the CLI component. The class-area component (GUI) will be routed to by default, so anything other than the specific route to get to the CLI will lead to the class-area component.
+4. Starting in the class-area component, this is the area with the GUI part of our application, all of the buttons, fields, and class boxes will be created here.
+5. The main part of the class-area component, is the buttons that when clicked will call Angular Material's dialog component with a variable of the type of dialog to generate.
+6. This will call the dialog-test component, the dialog test component will take in the input variable and through the use of a [ngIf](https://angular.io/api/common/NgIf), the dialog will be populated with the form that corresponds with the button.
+7. If new is pressed, the user will be able to input a name, variables, and methods. On submit, the class will be dynamically created using [Angular's component factory](https://angular.io/api/core/ComponentFactory). 
+8. The class-box component will be called and will populate with the variables pulled from the class-storage service.
+9. The class-storage service is where we hold all of our back-end functions and variables. This is where we keep an interface that holds all the information for classes (name,variables, and methods) and a list of all of our classes. The function createNew() is called with the name, variables, and methods passed in to create a class with the interface and push into the class array.
+10. If the edit button is pressed, initially you will see a select menu that is populated by all of the classes in the DOM. The data is collected by searching for all of the "class-box" classes in the DOM and using an [ngFor](https://angular.io/guide/displaying-data) to generate all of the select options dynamically. The user can choose a class, and then submit there choice.
+11. Then the class-area searches the DOM for the ID associated with the class (the ID is set to be the name of the class). The same form as the new will be generated, and the input fields will be populated with the values allowing for changes. Finally, the back-end (class-storage service) will be updated with the new values.
+
