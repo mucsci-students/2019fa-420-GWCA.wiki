@@ -29,10 +29,11 @@ There is also a Switch to CLI button that is wrapped in a link tag to tell the r
   * ngAfterViewInit: after the view initializes, the jsPlumb stores the instance of the view (which will be called throughout the rest of the application), then removeAll() is called.
     * removeAll(): removes all jsPlumb components in the DOM.
 ### Other Functions
-* openDialog(): the Angular Material open function that calls the dialog component, and tells the dialog which form to generate with the parameter
+* openDialog: the Angular Material open function that calls the dialog component, and tells the dialog which form to generate with the parameter
   * Listeners:
     * afterClosed: when the dialog is closed (normally, on submit), call the inside of the function.
     * backdropClick: when the dialog is closed (by clicking on the backdrop, not on submit), calls the inside of the function.
 * createClass: calls the resolver variable and pushes the component factory to generate a "class" in the view
 * drop: listens for when the array "classBoxes" is inserted into and then creates all the classes stored inside in the view.
 * updateStoredDiagram: calls the backend diagramToJSON function.
+* updateConnections: takes in a source and target, then searches the back-end array storing the classes for the source. The function then adds the connection to the class information in the form of [source,target].
