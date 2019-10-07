@@ -15,4 +15,5 @@ The front-end is the actual class box that will be generated in the DOM inside c
 * ngOnInit: sets the variables (name, variables, methods) by getting them from the backend by finding the class in the class array
 * ngAfterViewInit:
   * waits 100 milliseconds and then finds the class in the DOM and makes it draggable by calling jsPlumb's draggable function
+  * searches for each class box and increments the left and top style to seperate the boxes on init.
   * adds the source and target endpoint to the class.
