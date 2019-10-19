@@ -17,3 +17,16 @@
 10. If the edit button is pressed, initially you will see a select menu that is populated by all of the classes in the DOM. The data is collected by searching for all of the "class-box" classes in the DOM and using an [ngFor](https://angular.io/guide/displaying-data) to generate all of the select options dynamically. The user can choose a class, and then submit there choice.
 11. Then the class-area searches the DOM for the ID associated with the class (the ID is set to be the name of the class). The same form as the new will be generated, and the input fields will be populated with the values allowing for changes. Finally, the back-end (class-storage service) will be updated with the new values.
 
+***
+
+## JsPlumb
+
+***
+1. JsPlumb is how our project will handle the GUI view of the connections
+2. All our connections are handled by the user, through JsPlumb's [endpoints](https://community.jsplumbtoolkit.com/doc/endpoints.html) the user will just drag and drop the arrow connection from one class to another. All classes are allowed to connect with each other, with the exception that classes can't connect to themselves.
+3. The connections can be distinguished from one another by selecting the type from a popup menu. The selection will change the color of the connection line.
+
+
+***
+
+***
