@@ -25,8 +25,10 @@
 1. JsPlumb is how our project will handle the GUI view of the connections
 2. All our connections are handled by the user, through JsPlumb's [endpoints](https://community.jsplumbtoolkit.com/doc/endpoints.html) the user will just drag and drop the arrow connection from one class to another. All classes are allowed to connect with each other, with the exception that classes can't connect to themselves.
 3. The connections can be distinguished from one another by selecting the type from a popup menu. The selection will change the color of the connection line.
-
-
+4. Inside of JsPlumb's addEndpoints call, you will notice that there are uuids. The uuids give a specific name to the endpoint, so that when we re-connect for one of various reasons... We can pass in uuids instead of elements, to allow for connections to redraw from the same endpoints.
+5. There are two ways to remove the classes we have:
+   1. You can use [jsPlumb.reset()](https://community.jsplumbtoolkit.com/doc/removing.html), this will remove all connections, endpoints, and bindings. This is what I used, since it is easier to just redraw when needed.
+   2. Otherwise, you can use jsPlumb.remove(), this removes the endpoints, connections, and the element itself (only for that element). I didn't use remove because this would complicate the logic, since you would have to search the back-end for a single class and then redraw it anyway.
 ***
 
 ***
