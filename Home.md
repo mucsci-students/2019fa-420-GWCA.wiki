@@ -6,6 +6,7 @@
 
 ***
 1. Most importantly, to make sure that the code runs with the necessary libraries, run **npm install**. This will download all the necessary files into a node_modules folder.
+   * **Note: This could also fix unknown errors, due to missing packages or the current packages being out of date**
 2. If Angular CLI isn't installed on your local machine, run the command **npm -g install @angular/cli**
 
 ## FLOW
