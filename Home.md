@@ -36,6 +36,8 @@
 5. There are two ways to remove the classes we have:
    1. You can use [jsPlumb.reset()](https://community.jsplumbtoolkit.com/doc/removing.html), this will remove all connections, endpoints, and bindings. This is what I used, since it is easier to just redraw when needed.
    2. Otherwise, you can use jsPlumb.remove(), this removes the endpoints, connections, and the element itself (only for that element). I didn't use remove because this would complicate the logic, since you would have to search the back-end for a single class and then redraw it anyway.
+6. Note: The JsPlumb docs aren't great... there might require some extra searching for working answers, sorry abou that.
+7. We are using JsPlumb community, not toolkit. The community version is free, and the toolkit is not. Link to the docs: [JsPlumb community](https://community.jsplumbtoolkit.com/doc/home.html)
 ***
 
 ***
