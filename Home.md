@@ -8,6 +8,8 @@
 1. Most importantly, to make sure that the code runs with the necessary libraries, run **npm install**. This will download all the necessary files into a node_modules folder.
    * **Note: This could also fix unknown errors, due to missing packages or the current packages being out of date**
 2. If Angular CLI isn't installed on your local machine, run the command **npm -g install @angular/cli**
+3. **Make sure to pull down before adding new code**, the export button component has come back multiple times...
+   *You can force this using `git reset --hard origin/develop`, **this will remove local changes**, but if you do this before starting, you should not have a problem.
 
 ## FLOW
 
