@@ -5,7 +5,12 @@ To open the CLI, click **`Switch to CLI`** in the top-right corner of the screen
 
 The diagram data will not be changed or erased. The position of the class boxes on screen will not be saved, and they will appear in their default initial positions upon return to the GUI.
 
-## Overview of CLI Commands
+## CLI Overview
+
+### Implementation
+The CLI is implemented using NgTerminal (itself heavily dependent on xterm.js) to emulate a terminal in the browser.
+
+### Basic command overview
 The basic commands for the CLI are as follows:
 
 ```
@@ -18,7 +23,7 @@ r -> remove a class
 v -> view diagram
 x -> export diagram
 ```
-
+## Complete command documentation
 ### Add a class
 The add class functionality is not currently implemented in the CLI.
 
