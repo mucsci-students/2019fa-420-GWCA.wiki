@@ -23,10 +23,14 @@ this should make sense
 
 ## Functions:
 
-### `findClass`:finds the class by name in the list
-### `revertLeftShift`: called to revert the leftShift of the class boxes, so they don't go off screen on generation
-### `reinitializeConnections`: gets all of the class boxes in the DOM, and reinitializes them with everything they need (endpoints and connections)
-### `createNew`: inserts into the allClasses array (front) with the new class data, this is used for both new and edit. Then the removes the duplicate class data in the array (in the edit functionality)
+### `findClass`:
+finds the class by name in the list
+### `revertLeftShift`: 
+called to revert the leftShift of the class boxes, so they don't go off screen on generation
+### `reinitializeConnections`: 
+gets all of the class boxes in the DOM, and reinitializes them with everything they need (endpoints and connections)
+### `createNew`: 
+inserts into the allClasses array (front) with the new class data, this is used for both new and edit. Then the removes the duplicate class data in the array (in the edit functionality)
 ### `diagramToJSON`:
 This is a basic method that updates the jsonString field to represent our current diagram. This is
 called whenever the "Export" button is clicked to ensure that we export the correct data.
