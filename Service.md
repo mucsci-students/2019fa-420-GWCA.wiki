@@ -9,11 +9,13 @@ fullClass is our interface for the service. This is ultimately an array of "clas
 
 ## Class:
 ### Data members:
-* **allClasses** => instantiation of our fullClasses interface
-* **generateComponent** => 
-* **jsonString** => This field simply holds the stringified representation of our current diagram.
-* **jsPlumbInstance** =>
-* **currentContainerIndex** => 
+* `allClasses` => instantiation of our fullClasses interface
+* `generateComponent` => returns the 1st class in allClasses, this is because new classes are inserted into the front of the array
+* `jsonString`=> This field simply holds the stringified representation of our current diagram.
+* `jsPlumbInstance`=> Instance of JsPlumb, needed for storing all of the JsPlumb things (endpoints, connections,...)
+* `currentContainerIndex`=> The only way to allow for re-creation of class boxes is to destroy them and re-create them with a new-id, this variable keeps track of this. This only is affected on creation of class boxes
+* `leftShift` => this helps keep the class boxes from overlapping on generation
+* `common` => common JsPlumb endpoint settings, shared by all of the JsPlumb things.
       
 ## Constructor:
 All we do here is initialize allClasses to be empty. We **always** start with an empty diagram, so
@@ -21,11 +23,14 @@ this should make sense
 
 ## Functions:
 
-### diagramToJSON:
+### `findClass`:finds the class by name in the list
+### `revertLeftShift`: called to revert the leftShift of the class boxes, so they don't go off screen on generation
+### `reinitializeConnections`: gets all of the class boxes in the DOM, and reinitializes them with everything they need (endpoints and connections)
+### `createNew`: inserts into the allClasses array (front) with the new class data, this is used for both new and edit. Then the removes the duplicate class data in the array (in the edit functionality)
+### `diagramToJSON`:
 This is a basic method that updates the jsonString field to represent our current diagram. This is
 called whenever the "Export" button is clicked to ensure that we export the correct data.
-
-### jsonToClasses:
+### `jsonToClasses`:
 This method takes in an exported diagram and builds it on the screen. In the event that the passed
 in JSON is not of proper form, it will log an error to the console indicating the issue. All of our logic
 for the import button is merely a wrapped call to this function.
