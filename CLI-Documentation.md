@@ -76,12 +76,15 @@ Importing diagrams is not currently supported from the CLI.
 ***
 # Implementation Details
 
-## Functions
+## Lifecyle hooks
 
 - `ngAfterViewInit` is a [lifecycle hook](https://angular.io/api/core/AfterViewInit) function that is called once after the view is loaded.
   It contains the basic REPL code for the terminal.
   Each key pressed is logged to the console.
   If the ENTER key (keycode 13) is pressed, the current input line is passed to the `interpret` function and the terminal prints the return value from the command. (It clears the screen if the return value is an empty string, which is the return value of the `clear` function.) It then prints out a newline and the `>` prompt.
+
+## Functions
+
  
 - `interpret (line : string)`
   Each input line is passed to this function, which calls the appropriate function based on the first char of the input line
