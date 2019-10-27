@@ -8,7 +8,7 @@ This is what is referred to when I discuss adding/removing features to the back 
 fullClass is our interface for the service. This is ultimately an array of "classes", and is where classes live when they're created. 
 
 ## Class:
-### Data members:
+### Variables:
 * `allClasses` => instantiation of our fullClasses interface
 * `generateComponent` => returns the 1st class in allClasses, this is because new classes are inserted into the front of the array
 * `jsonString`=> This field simply holds the stringified representation of our current diagram.
@@ -23,18 +23,18 @@ this should make sense
 
 ## Functions:
 
-### `findClass`:
+* `findClass`:
 finds the class by name in the list
-### `revertLeftShift`: 
+* `revertLeftShift`: 
 called to revert the leftShift of the class boxes, so they don't go off screen on generation
-### `reinitializeConnections`: 
+* `reinitializeConnections`: 
 gets all of the class boxes in the DOM, and reinitializes them with everything they need (endpoints and connections)
-### `createNew`: 
+* `createNew`: 
 inserts into the allClasses array (front) with the new class data, this is used for both new and edit. Then the removes the duplicate class data in the array (in the edit functionality)
-### `diagramToJSON`:
+* `diagramToJSON`:
 This is a basic method that updates the jsonString field to represent our current diagram. This is
 called whenever the "Export" button is clicked to ensure that we export the correct data.
-### `jsonToClasses`:
+* `jsonToClasses`:
 This method takes in an exported diagram and builds it on the screen. In the event that the passed
 in JSON is not of proper form, it will log an error to the console indicating the issue. All of our logic
 for the import button is merely a wrapped call to this function.
