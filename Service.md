@@ -34,7 +34,7 @@ gets all of the class boxes in the DOM, and reinitializes them with everything t
 * `createNew`: 
 inserts into the allClasses array (front) with the new class data, this is used for both new and edit. Then the removes the duplicate class data in the array (in the edit functionality)
 * `removeClassByIndex`:
-takes in the index of a class to be removed, and the removes said class using array.splice()
+takes in the index of a class to be removed, and then removes said class using array.splice()
 * `diagramToJSON`:
 This is a basic method that updates the jsonString field to represent our current diagram. This is
 called whenever the "Export" button is clicked to ensure that we export the correct data.
