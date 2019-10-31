@@ -5,11 +5,6 @@ To open the CLI, click **`Switch to CLI`** in the top-right corner of the screen
 
 The diagram data will not be changed or erased. The position of the class boxes on screen will not be saved, and they will appear in their default initial positions upon return to the GUI.
 
-## CLI Overview
-
-### Implementation
-
-
 # Implementation Details
 The CLI is implemented using Xterm.js, a rather popular web terminal front-end
 
