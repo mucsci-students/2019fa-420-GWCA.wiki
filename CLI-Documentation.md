@@ -21,11 +21,17 @@ The CLI is implemented using Xterm.js, a rather popular web terminal front-end
 - `interpret (line : string)`
   Each input line is passed to this function, which calls the appropriate function based on the first char of the input line
 
-- `exportDiagram()` implements the export (`> x`) command.
+- `exportDiagram()` implements the export (`x`) command.
   It is a wrapper function for `diagramToJSON()` in class-storage.component.ts, and outputs a JSON string representing the current diagram to the terminal screen.
 
-- `viewDiagram()` implements the view (`> v`) command.
+- `viewDiagram()` implements the view (`v`) command.
   It prints the current diagram to the screen in a human-readable format.
 
-- `help()` implements the help (`> h`) command.
+- `help()` implements the help (`h`) command.
   It prints a hard-coded help message with a concise list of CLI commands.
+
+- `addClass(line: string)` implements the add (`a <class_name>`) command.
+  This adds a "blank" class into the diagram (It only has a name, no vars or methods)
+
+- `removeClass(line: string)` implements the remove (`r <class_name>`) command.
+  This crawls [allClasses](https://github.com/mucs420f19/GWCA/wiki/Service) for the supplied class name, grabs its    index, and deletes the class at said index. 
