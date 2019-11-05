@@ -7,6 +7,13 @@ This is what is referred to when I discuss adding/removing features to the back 
 ## Interfaces:
 fullClass is our interface for the service. This is ultimately an array of "classes", and is where classes live when they're created. 
 
+### Data inside fullClass (each class's data in the model)
+* name: just the class name **displayed**
+* methods: the array of strings, that stores methods **displayed**
+* variables: the array of strings, that stores the variables **displayed**
+* connections: stores connections so on switch from GUI to CLI, we can keep track of connections in the form of[source,endpoint,type]. Also, allows us to redraw previously made connections on switch **displayed in JsPlumb**
+* position: an array of strings, that stores the x,y coordinates of the class-box so we can redraw previously dragged position. **displayed by position/CSS**
+
 ## Class:
 ### Variables:
 * `allClasses` => instantiation of our fullClasses interface
@@ -42,3 +49,5 @@ called whenever the "Export" button is clicked to ensure that we export the corr
 This method takes in an exported diagram and builds it on the screen. In the event that the passed
 in JSON is not of proper form, it will log an error to the console indicating the issue. All of our logic
 for the import button is merely a wrapped call to this function.
+* `addEndpoints`:
+This is just a wrapper that takes in an id, to add JsPlumb endpoints to the class-box on creation.
