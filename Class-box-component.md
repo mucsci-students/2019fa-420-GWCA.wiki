@@ -39,5 +39,5 @@ The front-end is the actual class box that will be generated in the DOM inside c
 * `pullMethods` : sets editorMethods to the methods joined together and separated by commas (same as creation), and sets edit to methods (for the editor placement)
 * `editVariables` : after the user is done editing variables, the editVariables sets the variables in the allClasses array the same way as creation, and calls updateValues to make sure the back-end is updated. Finally, setting edit to empty (closing the editor, since it is opened with an ngIf).
 * `editMethods` :after the user is done editing methods, the editMethods sets the methods in the allClasses array the same way as creation, and calls updateValues to make sure the back-end is updated. Finally, setting edit to empty (closing the editor, since it is opened with an ngIf).
-* `trackVariables` : just returns the variables, this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) the variables
-* `trackMethods` : just returns the methods this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) the methods
+* `trackVariables` : just returns the variables, this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) class variables
+* `trackMethods` : just returns the methods this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) class methods
