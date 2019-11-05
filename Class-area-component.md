@@ -26,7 +26,7 @@ There is also a Switch to CLI button that is wrapped in a link tag to tell the r
   * `ngDoCheck`: [Angular's lifecycle hook](https://angular.io/guide/lifecycle-hooks) for listening for any change, ours listens for insertions into the back-end array.
     * `updateBackend()`: this function calls the function `createClass()` which generates the class information in the view.
     * `pruneArray()`: this function just removes duplicates in the back-end class array
-  * `ngAfterViewInit`: after the view initializes, the jsPlumb stores the instance of the view (which will be called throughout the rest of the application), then `removeAll()` is called. This also gets the list of currently created classes and connections and re-initializes them.
+  * `ngAfterViewInit`: after the view initializes, the jsPlumb stores the instance of the view (which will be called throughout the rest of the application), then `removeAll()` is called. This also gets the list of currently created classes and connections and re-initializes them. The allClasses array is then used to find the back-end and if the class box was dragged, there will be an x,y coordinate. This will redraw the class box in the previously dragged position.
     * `removeAll()`: removes all jsPlumb components in the DOM.
 ### Other Functions
 * `openDialog`: the Angular Material open function that calls the dialog component, and tells the dialog which form to generate with the parameter
@@ -39,3 +39,4 @@ There is also a Switch to CLI button that is wrapped in a link tag to tell the r
 * `insertConnection`: takes in a source and target, then searches the back-end array storing the classes for the source. The function then adds the connection to the class information in the form of [source,target,type].
 * `updateConnections`: gets the list of connections for each endpoint, so that when redrawn the connections start and end at the same endpoints.
 * `connectionsUpdateWrapper`: just a wrapper function for updating connections in the back-end 
+* `updatePosition`: updates the backend class with the position (x,y), this allows for correct redraw on switch back from CLI.
