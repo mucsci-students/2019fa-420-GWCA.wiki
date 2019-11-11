@@ -35,9 +35,13 @@ The front-end is the actual class box that will be generated in the DOM inside c
 ***
 
 ### Functions
-* `pullVariables` : sets editorVariables to the variables joined together and separated by commas (same as creation), and sets edit to variables (for the editor placement)
-* `pullMethods` : sets editorMethods to the methods joined together and separated by commas (same as creation), and sets edit to methods (for the editor placement)
-* `editVariables` : after the user is done editing variables, the editVariables sets the variables in the allClasses array the same way as creation, and calls updateValues to make sure the back-end is updated. Finally, setting edit to empty (closing the editor, since it is opened with an ngIf).
-* `editMethods` :after the user is done editing methods, the editMethods sets the methods in the allClasses array the same way as creation, and calls updateValues to make sure the back-end is updated. Finally, setting edit to empty (closing the editor, since it is opened with an ngIf).
+* `editChip`: takes in the chip selected (for Angular Material Chips) and finds the specific chip in the variables or methods and allows to update them.
+* `removeMethod`: takes in a method and finds it in the list of methods and removes it
+* `removeVariable`: takes in a variable and finds it in the list of variables and removes it
+* `autoConnect`: checks the new class's variables and sees if the new class is "dependent" on another that exists and makes an automatic composition connection to that class.
+* `openEditor`: takes in an edit variable so we can open the proper editor, and an input. The input is the variable being changed in the editor. 
+* `updateChip`: this finds the updated chip in either variables or methods and updates it with the new value input. The back-end is also updated.
+* `editName`: this is the "submit" function for when updating the name. It will update all of the existing connections to and from the changed class and update the id. It will also update the JsPlumb managed id, so it doesn't throw errors.
+* `deleteClass`: just removes the class from the DOM, this is only used when the user presses the X at the top of the box.
 * `trackVariables` : just returns the variables, this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) class variables
 * `trackMethods` : just returns the methods this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) class methods
