@@ -42,6 +42,18 @@ gets all of the class boxes in the DOM, and reinitializes them with everything t
 inserts into the allClasses array (front) with the new class data, this is used for both new and edit. Then the removes the duplicate class data in the array (in the edit functionality)
 * `removeClassByIndex`:
 takes in the index of a class to be removed, and then removes said class using array.splice()
+* `getName`:
+takes in a class and returns the name
+* `getMethods`:
+takes in a class and returns the methods
+* `getVariables`:
+takes in a class and returns the variables
+* `getConnections`:
+takes in a class and returns the connections
+* `getPosition`:
+takes in a class and returns the position
+* `setPosition`:
+takes in a class and an x,y to store the coordinate for redrawing in the same location
 * `diagramToJSON`:
 This is a basic method that updates the jsonString field to represent our current diagram. This is
 called whenever the "Export" button is clicked to ensure that we export the correct data.
