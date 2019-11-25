@@ -36,7 +36,4 @@ There is also a Switch to CLI button that is wrapped in a link tag to tell the r
 * `createClass`: calls the resolver variable and pushes the component factory to generate a "class" in the view
 * `drop`: listens for when the array "classBoxes" is inserted into and then creates all the classes stored inside in the view.
 * `updateStoredDiagram`: calls the backend diagramToJSON function.
-* `insertConnection`: takes in a source and target, then searches the back-end array storing the classes for the source. The function then adds the connection to the class information in the form of [source,target,type].
-* `updateConnections`: gets the list of connections for each endpoint, so that when redrawn the connections start and end at the same endpoints.
-* `connectionsUpdateWrapper`: just a wrapper function for updating connections in the back-end 
 * `updatePosition`: updates the backend class with the position (x,y), this allows for correct redraw on switch back from CLI.
