@@ -6,3 +6,4 @@
 
 # Service Docs
 * [Main Service Doc](https://github.com/mucs420f19/GWCA/wiki/Service)
+* [GUI Service](https://github.com/mucs420f19/GWCA/wiki/gui-storage-Service)
