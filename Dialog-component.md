@@ -13,6 +13,8 @@ The front-end of the dialog component is labelled with the input called from the
 * `variables `=> a string that holds the input string for the variables (input by the user in new)
 * `methods `=> a string that holds the input string for the methods (input by the user in new)
 * `diagram `=> the entire list of values for a given class (used to create the JSON/YAML diagram.
+* `connectionType` => stores the type of connection when the user changes/creates a connection type
+* `exists` => checks to see if a class box exists or not
 ### Lifecycle hooks
 * `ngOnInit`: sets the choice of class to none (in case it is set previously), and finds all the classes available in the DOM.
 ### Functions
@@ -22,3 +24,4 @@ The front-end of the dialog component is labelled with the input called from the
   * NOTE: since the methods and variables are displayed using ngFor, they can't take undefined data. This function checks for undefined data and displays **none ** instead.
 * `importDiagram(diagram)`: takes the diagram variable and calls the back-end function jsonToClasses for the import button.
 * `updateStoredDiagram()`: calls the back-end diagramToJSON function.
+* `existenceCheck()`: checks to see if a class box name entered already exists
