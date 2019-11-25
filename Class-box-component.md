@@ -41,7 +41,10 @@ The front-end is the actual class box that will be generated in the DOM inside c
 * `autoConnect`: checks the new class's variables and sees if the new class is "dependent" on another that exists and makes an automatic composition connection to that class.
 * `openEditor`: takes in an edit variable so we can open the proper editor, and an input. The input is the variable being changed in the editor. 
 * `updateChip`: this finds the updated chip in either variables or methods and updates it with the new value input. The back-end is also updated.
+* `pullName`: just a method to open the correct editor
 * `editName`: this is the "submit" function for when updating the name. It will update all of the existing connections to and from the changed class and update the id. It will also update the JsPlumb managed id, so it doesn't throw errors.
 * `deleteClass`: just removes the class from the DOM, this is only used when the user presses the X at the top of the box.
 * `trackVariables` : just returns the variables, this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) class variables
 * `trackMethods` : just returns the methods this is used to [dynamically update ngFor](https://angular.io/api/common/NgForOf) class methods
+* `existenceCheck`: makes sure that the class name you entered isn't already created
+* `addChip`: open an editor an add a method or variable by clicking on the new button
