@@ -36,10 +36,14 @@
 3. The connections can be distinguished from one another by selecting the type from a popup menu. The selection will change the color of the connection line.
 4. Inside of JsPlumb's addEndpoints call, you will notice that there are uuids. The uuids give a specific name to the endpoint, so that when we re-connect for one of various reasons... We can pass in uuids instead of elements, to allow for connections to redraw from the same endpoints.
 5. There are two ways to remove the classes we have:
-   1. You can use [jsPlumb.reset()](https://community.jsplumbtoolkit.com/doc/removing.html), this will remove all connections, endpoints, and bindings. This is what I used, since it is easier to just redraw when needed.
-   2. Otherwise, you can use jsPlumb.remove(), this removes the endpoints, connections, and the element itself (only for that element). I didn't use remove because this would complicate the logic, since you would have to search the back-end for a single class and then redraw it anyway.
+   1. You can use [``jsPlumb.reset()``](https://community.jsplumbtoolkit.com/doc/removing.html), this will remove all connections, endpoints, and bindings. This is what I used, since it is easier to just redraw when needed.
+   2. Otherwise, you can use ``jsPlumb.remove()``, this removes the endpoints, connections, and the element itself (only for that element). I didn't use remove because this would complicate the logic, since you would have to search the back-end for a single class and then redraw it anyway.
 6. Note: The JsPlumb docs aren't great... there might require some extra searching for working answers, sorry abou that.
 7. We are using JsPlumb community, not toolkit. The community version is free, and the toolkit is not. Link to the docs: [JsPlumb community](https://community.jsplumbtoolkit.com/doc/home.html)
 ***
 
+## File Upload / Download 
+
 ***
+1. File uploads take in a yaml file format. The upload is restricted to files of mime type 'application/x-yaml' or 'text/yaml'. This doesn't prevent uploads of other types, but does prevent the default file explorer on most machines from displaying unsupported file types. Making it harder to upload invalid data might reduce risk of web app breakage.
+2. The component itself is a input of type file that is set using CSS's ``display: none``
