@@ -38,12 +38,13 @@
 5. There are two ways to remove the classes we have:
    1. You can use [``jsPlumb.reset()``](https://community.jsplumbtoolkit.com/doc/removing.html), this will remove all connections, endpoints, and bindings. This is what I used, since it is easier to just redraw when needed.
    2. Otherwise, you can use ``jsPlumb.remove()``, this removes the endpoints, connections, and the element itself (only for that element). I didn't use remove because this would complicate the logic, since you would have to search the back-end for a single class and then redraw it anyway.
-6. Note: The JsPlumb docs aren't great... there might require some extra searching for working answers, sorry abou that.
+6. Note: The JsPlumb docs aren't great... there might require some extra searching for working answers, sorry about that.
 7. We are using JsPlumb community, not toolkit. The community version is free, and the toolkit is not. Link to the docs: [JsPlumb community](https://community.jsplumbtoolkit.com/doc/home.html)
 ***
 
-## File Upload / Download 
+## File Upload
 
 ***
 1. File uploads take in a yaml file format. The upload is restricted to files of mime type 'application/x-yaml' or 'text/yaml'. This doesn't prevent uploads of other types, but does prevent the default file explorer on most machines from displaying unsupported file types. Making it harder to upload invalid data might reduce risk of web app breakage.
-2. The component itself is a input of type file that is set using CSS's ``display: none``
+2. The component itself is an input of type file that is set using CSS's ``display: none``. This is then clickable through the use of a label, which simulates a click on the element. This is listed inside of a button that calls the dialog.
+3. The file is sent to the TypeScript through use of the ``$event.target.files`` array. It is opened using JavaScript's standard FileReader object. An onload variable is set to the anonymous function that saves the data into the ``service.allClasses`` array.
