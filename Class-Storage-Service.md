@@ -63,3 +63,7 @@ in JSON is not of proper form, it will log an error to the console indicating th
 for the import button is merely a wrapped call to this function.
 * `addEndpoints`:
 This is just a wrapper that takes in an id, to add JsPlumb endpoints to the class-box on creation.
+* `removeAttribute`:
+Takes in a class, the type of attribute, and the index of said attribute. This removes the target attribute. The "attribute" parameter simply tells the function if it should look in the methods or variables array
+* `removeAllAttribute`:
+This takes in a class, and an attribute type. It purges all attributes of the passed in type from the class.
