@@ -17,23 +17,23 @@ The CLI is implemented using Xterm.js, a popular web based terminal front-end
 
 ## Functions
 
-* `add(line: string)` implements the add command.
-When passed only a class name, it will generate a blank class with that specified named. This also supports flags `-v` and `-m` for adding variables or methods to existing classes.
+* `add(line: string)` 
+This implements the add command. When passed only a class name, it will generate a blank class with that specified named. This also supports flags `-v` and `-m` for adding variables or methods to existing classes.
 
-* `cloneClass(line: string)` implements the clone command
-This takes an existing class as parameter 1 and makes a duplicate of it with the name specified by parameter 2. This editor does not allow for classes with the same name to exist, so parameters 1 and 2 must be distinct values. If they aren't this function simply adds a class that is immediately deleted.
+* `cloneClass(line: string)` 
+This implements the clone command. It takes an existing class as parameter 1 and makes a duplicate of it with the name specified by parameter 2. Our UML editor does not allow for classes with the same name to exist, so parameters 1 and 2 must be distinct values. If they aren't this function simply adds a class that is immediately deleted.
 
-* `editClass(line: string)` implements the edit command.
-This takes in a target class, and new values for both the variable and method arrays. It replaces the respective array values with whatever is passed in. 
+* `editClass(line: string)` 
+This implements the edit command. It takes in a target class, and new values for both the variable and method arrays. It replaces the respective array values with whatever is passed in. 
 
-* `exportDiagram()` implements the export command.
-It is a wrapper function for `diagramToJSON()` in class-storage.component.ts, and outputs a JSON string representing the current diagram to the terminal screen.
+* `exportDiagram()` 
+This implements the export command. It is a wrapper function for `diagramToJSON()` in class-storage.component.ts, and outputs a JSON string representing the current diagram to the terminal screen.
 
 * `grabClassNameFromInput(line: string)`
 This will take in a line of CLI input and return the second parameter, which is usually a class name.
 
-* `fullHelp()` implements the help command.
-It prints a hard-coded help message with a concise list of CLI commands.
+* `fullHelp()` 
+This implements the help command. It prints a hard-coded help message with a concise list of CLI commands.
 
 * `getBrowserName()`
 This just takes the browser's user agent value maps it to a string. Nothing fancy.
@@ -41,17 +41,17 @@ This just takes the browser's user agent value maps it to a string. Nothing fanc
 * `interpret (line : string)`
 Each input line is passed to this function, which calls the appropriate function based on the first parameter of the input line
 
-* `man(command : string)` implements the man command
-This is called with the name of the command, and returns all possible formats for that command. It's really just my attempt at emulating *nix/*nix-like man pages in our CLI.
+* `man(command : string)` 
+This implements the man command. It is called with the name of the command, and returns all possible formats for that command. It's really just my attempt at emulating *nix/*nix-like man pages in our CLI.
 
-* `neofetch()` implements the neofetch command
-This is essentially just printing a string. It depends on `getBrowserName` for detecting the user's browser
+* `neofetch()` 
+This implements the neofetch command. It is essentially just printing a string. It depends on `getBrowserName` for detecting the user's browser
 
 * `openImport()`
 This opens a modal so that export's JSON string could be pasted back in. It does not currently "import" anything, and is just the front-end of an unfinished feature.
 
-* `remove(line: string)` implements the remove command.
-If called for a class, this crawls [allClasses](https://github.com/mucs420f19/GWCA/wiki/Service) for the supplied class name, grabs its index, and deletes the class at said index. If called to remove an attribute, it uses the `removeAttribute` function in class-storage.service. If the wildcard (`*`) is supplied instead of a class name, it utilizes the `removeAllAttribute` function in our service instead.
+* `remove(line: string)` 
+This implements the remove command. If called for a class, this crawls [allClasses](https://github.com/mucs420f19/GWCA/wiki/Service) for the supplied class name, grabs its index, and deletes the class at said index. If called to remove an attribute, it uses the `removeAttribute` function in class-storage.service. If the wildcard (`*`) is supplied instead of a class name, it utilizes the `removeAllAttribute` function in our service instead.
 
 * `updateAttribute(target: fullClass, value: string, field: string)`
 This is a helper for the editClass function. It simply directs control flow between the editClass function, and it's logical endpoints of `updateVariables` or `updateMethods`.
@@ -62,5 +62,5 @@ This is a helper for `updateAttribute`, and by extension, `editClass`. It just r
 * `updateVariables(target: fullClass, values: string)`
 This is a helper for `updateAttribute`, and by extension, `editClass`. It just replaces the data of a passed in class's variables array with the data specified in "values"
 
-* `viewDiagram()` implements the view command.
-It prints the current diagram to the screen in a human-readable format.
+* `viewDiagram()` 
+This implements the view command. It prints the current diagram to the screen in a human-readable format.
