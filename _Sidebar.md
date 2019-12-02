@@ -5,5 +5,5 @@
 * [Command line component](https://github.com/mucs420f19/GWCA/wiki/CLI-Documentation)
 
 # Service Docs
-* [Main Service Doc](https://github.com/mucs420f19/GWCA/wiki/Service)
+* [Class Storage Service](https://github.com/mucs420f19/GWCA/wiki/Service)
 * [GUI Service](https://github.com/mucs420f19/GWCA/wiki/gui-storage-Service)
