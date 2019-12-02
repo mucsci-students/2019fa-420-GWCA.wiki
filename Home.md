@@ -41,10 +41,3 @@
 6. Note: The JsPlumb docs aren't great... there might require some extra searching for working answers, sorry about that.
 7. We are using JsPlumb community, not toolkit. The community version is free, and the toolkit is not. Link to the docs: [JsPlumb community](https://community.jsplumbtoolkit.com/doc/home.html)
 ***
-
-## File Upload
-
-***
-1. File uploads take in a yaml file format. The upload is restricted to files of mime type 'application/x-yaml' or 'text/yaml'. This doesn't prevent uploads of other types, but does prevent the default file explorer on most machines from displaying unsupported file types. Making it harder to upload invalid data might reduce risk of web app breakage.
-2. The component itself is an input of type file that is set using CSS's ``display: none``. This is then clickable through the use of a label, which simulates a click on the element. This is listed inside of a button that calls the dialog.
-3. The file is sent to the TypeScript through use of the ``$event.target.files`` array. It is opened using JavaScript's standard FileReader object. An onload variable is set to the anonymous function that saves the data into the ``service.allClasses`` array.
