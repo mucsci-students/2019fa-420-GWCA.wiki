@@ -17,12 +17,7 @@ fullClass is our interface for the service. This is ultimately an array of "clas
 ## Class:
 ### Variables:
 * `allClasses` => instantiation of our fullClasses interface
-* `generateComponent` => returns the 1st class in allClasses, this is because new classes are inserted into the front of the array
-* `jsonString`=> This field simply holds the stringified representation of our current diagram.
-* `jsPlumbInstance`=> Instance of JsPlumb, needed for storing all of the JsPlumb things (endpoints, connections,...)
-* `currentContainerIndex`=> The only way to allow for re-creation of class boxes is to destroy them and re-create them with a new-id, this variable keeps track of this. This only is affected on creation of class boxes
-* `leftShift` => this helps keep the class boxes from overlapping on generation
-* `common` => common JsPlumb endpoint settings, shared by all of the JsPlumb things.
+
       
 ## Constructor:
 All we do here is initialize allClasses to be empty. We **always** start with an empty diagram, so
@@ -54,16 +49,14 @@ takes in a class and returns the connections
 takes in a class and returns the position
 * `setPosition`:
 takes in a class and an x,y to store the coordinate for redrawing in the same location
-* `diagramToJSON`:
-This is a basic method that updates the jsonString field to represent our current diagram. This is
-called whenever the "Export" button is clicked to ensure that we export the correct data.
-* `jsonToClasses`:
-This method takes in an exported diagram and builds it on the screen. In the event that the passed
-in JSON is not of proper form, it will log an error to the console indicating the issue. All of our logic
-for the import button is merely a wrapped call to this function.
-* `addEndpoints`:
-This is just a wrapper that takes in an id, to add JsPlumb endpoints to the class-box on creation.
+* `generate`:
+returns the 1st class in allClasses, this is because new classes are inserted into the front of the array
 * `removeAttribute`:
 Takes in a class, the type of attribute, and the index of said attribute. This removes the target attribute. The "attribute" parameter simply tells the function if it should look in the methods or variables array
 * `removeAllAttribute`:
 This takes in a class, and an attribute type. It purges all attributes of the passed in type from the class.
+* `import`:
+takes in an event (change) and finds the inputted file from the GUI/CLI, reads the yml file and replaces the contents of the allClasses array with the file contents
+* `export`:
+calls js-yaml's [safeDump](https://www.npmjs.com/package/js-yaml#safedump-object---options-) function on the contents of the allClasses array. Then creates a link with the href being the metadata for the yml file along with the yaml converted allClasses array contents, and the name (download) of the file being data.yml. The function then clicks on the link and downloads the file. (Note: the link has it's css display set to hidden so it doesn't show)
+Takes the contents of the allClasses array and 
